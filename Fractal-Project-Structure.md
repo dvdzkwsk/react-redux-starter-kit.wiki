@@ -102,14 +102,14 @@ Above all, you should seek the find the best solution for the problem you are tr
 * Useful for composing `react-router` [named components](https://github.com/reactjs/react-router/blob/master/docs/API.md#components-1) into views
 
 ##### Components
-* Prefer [stateless function components](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)
+* Prefer [stateless functional components](https://facebook.github.io/react/docs/reusable-components.html#stateless-functions)
   - eg: `const HelloMessage = ({ name }) => <div>Hello {name}</div>`
 * Top-level `components` and `containers` directories contain reusable components
 
 ##### Containers
 * Containers **only** `connect` presentational components to actions/state
   - Rule of thumb: **no JSX in containers**!
-* One or many container components can be composed in a stateless function component
+* One or many container components can be composed in a stateless functional components
 * Tip: props injected by `react-router` can be accessed using `connect`:
   ```js
     // CounterWithMusicContainer.js
