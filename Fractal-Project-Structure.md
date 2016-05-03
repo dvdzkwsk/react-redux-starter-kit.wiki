@@ -47,7 +47,7 @@ export default (store) => ({
  1. **ReactRouter** - We export a function that accepts the instantiated store for async reducer/middleware/etc injection and returns a `PlainRoute` object *evaluated by react-router during application bootstrap*.
  2. **ReactRouter** - The `getComponent` callback is registered but it is not invoked until the route is matched, so it is the perfect place to encapsulate and load our bundled logic at runtime.
  3. **Webpack (Build)** - Webpack uses the `require.ensure` callback to create a split point and replaces it with a call to it's own internal `jsonp` client with relevant module information.
- 4. **Webpack (Runtime)** - Webpack's loads your bundle over the network.
+ 4. **Webpack (Runtime)** - Webpack loads your bundle over the network.
  5. **Webpack (Build)** - Webpack walks the required dependency tree and runs a chunking algorithm to merge modules into an async bundle, also known as code-splitting.
  6. **Redux** - Use `injectReducer` helper and instantiated store to inject `counter` reducer on key 'counter'
  7. **ReactRouter** - Pass resolved component back up to `Router` (using CPS callback signature)
