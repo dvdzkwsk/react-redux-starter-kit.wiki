@@ -8,3 +8,6 @@ Will be summarizing recipes based on information in referenced issues... for now
 
 * https://github.com/davezuko/react-redux-starter-kit/pull/510
 * https://github.com/davezuko/react-redux-starter-kit/issues/474
+
+### Redux-saga
+* https://github.com/davezuko/react-redux-starter-kit/pull/940
