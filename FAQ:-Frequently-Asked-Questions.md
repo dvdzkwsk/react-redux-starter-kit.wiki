@@ -26,6 +26,45 @@ While this is common to any sizable application, it's worth noting for those who
 	"folder_exclude_patterns": [".svn",	".git",	".hg", "CVS",	"node_modules",	"dist"]
 ```
 
-## CSS Modules
+## Heroku Deployment
 
-* https://github.com/davezuko/react-redux-starter-kit/issues/369#issuecomment-167886314
+Heroku has `nodejs buildpack` script that does the following when you deploy your app to Heroku.
+1. Find `packages.json` in the root directory.
+2. Install `nodejs` and `npm` packages.
+3. Run `npm postinstall script`
+4. Run `npm start`
+
+Therefore, you need to modify `package.json` before deploying to Heroku. Make the following changes in the `scripts` section of `package.json`.
+
+```
+...
+"start": "better-npm-run start:prod",
+"serve": "better-npm-run start",
+"postinstall": "npm run deploy:prod",
+"betterScripts": {
+  ...
+  "start:prod": {
+    "command": "babel-node bin/server",
+    "env": {
+      "NODE_ENV": "production"
+    }
+  }
+  ...
+},
+```
+
+It's also important to tell Heroku to install all `devDependencies` to successfully compile your app on Heroku's environment. Run the following in your terminal.
+
+```bash
+$ heroku config:set NPM_CONFIG_PRODUCTION=false
+```
+
+With this setup, you will install all the necessray packages, build your app, and start the webserver (e.g. koa) everytime you push your app to Heroku. Try to deploy to Heroku by running the following commands.
+
+```bash
+$ git add .
+$ git commit -m 'My awesome commit'
+$ git push heroku master
+```
+
+If you fail to deploy for an unknown reason, try [this helpful comment](https://github.com/davezuko/react-redux-starter-kit/issues/730#issuecomment-213997120) by [DonHansDampf](https://github.com/DonHansDampf) addressing Heroku deployments.
