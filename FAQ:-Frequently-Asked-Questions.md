@@ -44,7 +44,7 @@ Therefore, you need to modify `package.json` before deploying to Heroku. Make th
 "betterScripts": {
   ...
   "start:prod": {
-    "command": "babel-node bin/server",
+    "command": "node bin/server",
     "env": {
       "NODE_ENV": "production"
     }
