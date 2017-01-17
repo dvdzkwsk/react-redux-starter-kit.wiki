@@ -59,7 +59,7 @@ It's also important to tell Heroku to install all `devDependencies` to successfu
 $ heroku config:set NPM_CONFIG_PRODUCTION=false
 ```
 
-With this setup, you will install all the necessray packages, build your app, and start the webserver (e.g. koa) everytime you push your app to Heroku. Try to deploy to Heroku by running the following commands.
+With this setup, you will install all the necessary packages, build your app, and start the webserver (e.g. koa) everytime you push your app to Heroku. Try to deploy to Heroku by running the following commands.
 
 ```bash
 $ git add .
