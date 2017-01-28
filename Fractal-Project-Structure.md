@@ -63,7 +63,7 @@ export default (store) => ({
 
 **Usage with JSX**
 
-We recommend using POJO (Plain Old Javascript Object) route definitions, however can can easily integrate them with JSX routes using React Router's [`createRoutes`](https://github.com/reactjs/react-router/blob/master/docs/API.md#createroutesroutes) helper. Example of POJO routes using JSX:
+We recommend using POJO (Plain Old Javascript Object) route definitions, however you can easily integrate them with JSX routes using React Router's [`createRoutes`](https://github.com/reactjs/react-router/blob/master/docs/API.md#createroutesroutes) helper. Example of POJO routes using JSX:
  
 ```js
 // ...
